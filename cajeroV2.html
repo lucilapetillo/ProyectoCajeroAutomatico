@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    // Cajero AutomaticoV2 Lucila Petillo
+        let db_user =[
+         {
+    username: "carlos25",
+    password: "1dos3",
+    saldo: 10000
+},
+ {
+        username: "benja24",
+        password: "2uno3",
+        saldo: 10000
+    },
+    {
+        username: "jose26",
+        password: "3uno2",
+        saldo: 10000
+    }
+
+]
+
+
+const textoMenu = `
+Seleccione una opción para operar:
+
+1- Consulta de saldo
+2- Depósito
+3- Extracción
+4- Salir
+`
+
+function login() {
+    let user = prompt("Ingrese su nombre de usuario:")
+    let pass = prompt("Ingrese su contraseña:")
+
+    let usuarioEncontrado = db_user.find(u => u.username === user && u.password === pass)
+
+    if (usuarioEncontrado) {
+        alert("Bienvenido " + usuarioEncontrado.username + " al cajero automático")
+        return usuarioEncontrado
+    } else {
+        alert("Usuario o Contraseña incorrectos. Intente de nuevo")
+        return undefined
+    }
+}
+
+
+function consultarSaldo(usuario) {
+    alert( usuario.username + " Tu saldo disponible es: $" + usuario.saldo)
+}
+
+function deposito(usuario,monto) {
+    if (isNaN(monto) || monto <= 0) {
+        alert(" Ingrese el monto a depositar.")
+    } else {
+        usuario.saldo += monto
+        alert("Se deposito correctamente.\nNuevo saldo disponible: $" + usuario.saldo)
+    }
+}
+
+function extraccion(usuario,monto) {
+    if (isNaN(monto) || monto <= 0) {
+        alert(" Ingrese el monto a extraer.")
+    } else if (monto > usuario.saldo) {
+        alert("Saldo insuficientes. Su saldo es de $" + usuario.saldo)
+    } else {
+        usuario.saldo -= monto
+        alert("Usted retiro $" + monto + "\nSaldo restante: $" + usuario.saldo)
+    }
+}
+
+// Ejecución
+let usuarioLogueado = login()
+
+if (usuarioLogueado) {
+    
+    let continuarOperando = true
+    while (continuarOperando) {
+
+        let opcionSeleccionada = parseInt(prompt(textoMenu))
+        switch (opcionSeleccionada) {
+            case 1:
+                consultarSaldo(usuarioLogueado)
+                break;
+            case 2:
+                let montoDeposito = parseFloat(prompt("Ingrese el monto a depositar:"))
+                deposito(usuarioLogueado, montoDeposito)
+                break;
+            case 3:
+                let montoExtraccion = parseFloat(prompt("Ingrese el monto a extraer:"))
+                extraccion(usuarioLogueado,montoExtraccion)
+                break;
+            case 4:
+                alert(" Gracias por usar el cajero automático." + usuarioLogueado.username)
+                continuarOperando = false
+                break;
+            default:
+                alert(" Opción no valida, seleccione una opción del menú.")
+        }
+    }
+}
+    </script>
+</body>
+</html>
